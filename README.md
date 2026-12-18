@@ -51,3 +51,24 @@ I have 4 onsite servers, and each is running one or more services:
 ## kube ##
 
 See [kube](kube)
+
+## Ollama ##
+```
+/etc/systemd/system/ollama.service 
+
+[Unit]
+Description=Ollama Service
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/ollama serve
+User=ollama
+Group=ollama
+Restart=always
+RestartSec=3
+Environment="PATH=/home/david/.nvm/versions/node/v20.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/david/node-v24.16.0-linux-x64/bin"
+Environment="OLLAMA_HOST=0.0.0.0:11434"
+
+[Install]
+WantedBy=default.target
+```
